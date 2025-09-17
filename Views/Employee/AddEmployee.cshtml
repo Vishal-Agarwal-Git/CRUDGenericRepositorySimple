@@ -1,0 +1,64 @@
+﻿@model tblEmployee
+@{
+    ViewData["Title"] = "AddEmployee";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-6 offset-3 p-4 border rounded">
+            <form method="post" asp-asp-controller="Employee" asp-action="AddEmployee">
+                <div class="mb-2">
+                    <label asp-for="FirstName" class="mb-2"></label>
+                    <input type="text" class="form-control" asp-for="FirstName" placeholder="Enter First Name" />
+                    <span class="text-danger" asp-validation-for="FirstName"></span>
+                </div>
+                <div class="mb-2">
+                    <label asp-for="LastName" class="mb-2"></label>
+                    <input type="text" class="form-control" asp-for="LastName" placeholder="Enter Last Name" />
+                    <span class="text-danger" asp-validation-for="LastName"></span>
+                </div>
+                <div class="mb-2">
+                    <label asp-for="Gender" class="mb-2"></label><br />
+                    <div class="form-check-inline">
+                        <input type="radio" asp-for="Gender" value="M" id="genderMale" />
+                        <label class="form-check-label" for="genderMale">Male</label>
+                    </div>
+                    <div class="form-check-inline">
+                        <input type="radio" asp-for="Gender" value="F" id="genderFemale" />
+                        <label class="form-check-label" for="genderMale">Female</label>
+                    </div>
+                    <div class="form-check-inline">
+                        <input type="radio" asp-for="Gender" value="O" id="genderOther" />
+                        <label class="form-check-label" for="genderOther">Other</label>
+                    </div>
+                    <br />
+                    <span class="text-danger" asp-validation-for="Gender"></span>
+                </div>
+                <div class="mb-2">
+                    <label asp-for="DOB" class="mb-2"></label>
+                    <input type="date" class="form-control" asp-for="DOB" max="@DateTime.Now.ToString("yyyy-mm-dd")" placeholder="mm/dd/yyyy" />
+                    <span class="text-danger" asp-validation-for="DOB"></span>
+                </div>
+
+                <div class="mb-2">
+                    <label asp-for="FatherName" class="mb-2"></label>
+                    <input type="text" class="form-control" asp-for="FatherName" placeholder="Enter Father Name" />
+                    <span class="text-danger" asp-validation-for="FatherName"></span>
+                </div>
+                <div class="mb-2">
+                    <label asp-for="MotherName" class="mb-2"></label>
+                    <input type="text" class="form-control" asp-for="MotherName" placeholder="Enter Mother Name" />
+                    <span class="text-danger" asp-validation-for="MotherName"></span>
+                </div>
+                <div class="d-grid">
+                    <input type="submit" class="btn btn-block btn-primary m-4" value="Add Employee" />
+                    <input type="reset" value="Reset" class="btn btn-sm btn-outline-success float-left" />
+                </div>
+                <div>
+                    <a asp-action="Index">Back to List</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

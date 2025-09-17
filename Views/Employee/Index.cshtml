@@ -1,0 +1,57 @@
+﻿@model IEnumerable<tblEmployee>
+@{
+    ViewData["Title"] = "Employee List";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-10 offset-1">
+            <div class="float-end">
+                <a class="btn btn-sm btn-primary m-2" asp-controller="Employee" asp-action="AddEmployee"><i class="fas fa-user-plus"></i>Add Employee</a>
+            </div>
+            <table class="table table-bordered table-hover table-stripped">
+                <thead>
+                    <tr>
+                        <th class="text-center" width="50px">Id</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th class="text-center" width="75px">Gender</th>
+                        <th>Birth Date</th>
+                        <th>Father's Name</th>
+                        <th>Mother's Name</th>
+                        <th class="text-center" width="150px">Operation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-center">@item.Id</td>
+                                <td>@item.FirstName</td>
+                                <td>@item.LastName</td>
+                                <td class="text-center">@item.Gender</td>
+                                <td>@item.DOB</td>
+                                <td>@item.FatherName</td>
+                                <td>@item.MotherName</td>
+                                <td>
+                                    <a class="btn btn-sm btn-warning" asp-controller="Employee" asp-action="UpdateEmployee" asp-route-id="@item.Id">Update</a>
+                                    <a class="btn btn-sm btn-danger" asp-controller="Employee" asp-action="DeleteEmployee" asp-route-id="@item.Id">Delete</a>
+                                    <a class="btn btn-sm btn-danger" asp-controller="Employee" asp-action="EmployeeDetails" asp-route-id="@item.Id">Details</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr class="text-center">
+                            <td colspan="8" class="text-warning">No Records Available</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
