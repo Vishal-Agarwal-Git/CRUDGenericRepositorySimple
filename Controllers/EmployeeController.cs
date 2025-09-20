@@ -84,11 +84,31 @@ namespace CRUDGenericRepositorySimple.Controllers
             return View(model);
         }
 
+        public async Task<IActionResult> DeleteEmployee(int? id)
+        {
+            if (id == null)
+            {
+                return View(new tblEmployee());
+            }
+            else
+            {
+                tblEmployee employee = await genericRepository.GetByIdAsync(id.Value);
+                if (employee == null)
+                {
+                    return NotFound();
+                }
+                else
+                {
+                    return View(employee);
+                }
+            }
+        }
+        [HttpPost]
         public async Task<IActionResult> DeleteEmployee(int id)
         {
             try
             {
-                bool isDeleted = await genericRepository.DeleteAsync(id);
+                bool isDeleted = await genericRepository.RemoveAsync(id);
                 if (isDeleted)
                 {
                     TempData["success"] = "Record deleted successfully.";
@@ -107,6 +127,7 @@ namespace CRUDGenericRepositorySimple.Controllers
 
         public async Task<IActionResult> EmployeeDetails(int? id)
         {
+
             tblEmployee employee = await genericRepository.GetByIdAsync(id.Value);
             if (employee == null)
             {

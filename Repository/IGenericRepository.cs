@@ -11,6 +11,6 @@
         //Update
         Task<T> UpdateAsync(T entity);
         //Delete
-        Task<bool> DeleteAsync(int id);
+        Task<bool> RemoveAsync(int id);
     }
 }
